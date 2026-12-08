@@ -35,12 +35,12 @@ variable "ssh_become" {
 
 variable "sdk_version" {
   type        = string
-  default     = "10.0.404"
-  description = "The .NET SDK release to install, such as \"10.0.404\". Change checksums with it."
+  default     = "10.0.405"
+  description = "The .NET SDK release to install, such as \"10.0.405\". Change checksums with it."
 
   validation {
     condition     = can(regex("^[0-9]+\\.[0-9]+\\.[0-9]+$", var.sdk_version))
-    error_message = "sdk_version must look like \"10.0.404\"."
+    error_message = "sdk_version must look like \"10.0.405\"."
   }
 }
 
@@ -48,8 +48,8 @@ variable "checksums" {
   type        = map(string)
   description = "SHA-256 of the linux-x64 and linux-arm64 SDK tarballs. Microsoft publishes SHA-512, so check that first; the README shows how. Change these with sdk_version."
   default = {
-    x64   = "c0610757a818fde4b960d27a0ac421f273068a05dc5ec7abafc01dbf84e9cb4d"
-    arm64 = "dcc820a4277ab6bb3f648c609d86f2a7912ba9a3d166545e7b95dff419c12f0f"
+    x64   = "503f51433c556f1e9c7dacfd2f30d0c77fa4a4d0d9fb0d80859255a15f7fd56f"
+    arm64 = "3b0d8c79e3d1344218bc998a5e6bef2024a6d033826d246911a23d810097af69"
   }
 
   validation {
